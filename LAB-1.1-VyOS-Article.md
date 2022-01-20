@@ -1,0 +1,1 @@
+For this class we are using the firewall VyOS. This will be an article on the configuration steps taken during this lab. Before starting confiuragtion you must enter configuration mode using the command `configure`. 
