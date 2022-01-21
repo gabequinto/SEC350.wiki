@@ -1,5 +1,5 @@
 For this class we are using the firewall VyOS. This will be an article on the configuration steps taken during this lab. Before starting configuration you must enter configuration mode using the command `configure`. When you are done your configurations you must enter `commit` and then `save` to save the changes that you made. Then when you are finished your configurations you must enter `exit` to exit configuration mode. I will not include these steps in the following part of this article, just know that you must use these steps whenever configurations are made. First in this lab we were tasked with giving each interface a description and to do this you must enter the command `set interfaces ethernet ethX description Your Description`. Next we were tasked with setting the IP address and subnet mask for each interface. To do this run the command `set interfaces ethernet ethX address IPADDRESS/MASK`. Our next task was to configure our fw01 system for NAT and DNS forwarding. To do this run the commands: 
-`set nat source rule 10 description "NAT FROM DMZ to WAN"`
-`set nat source rule 10 outbound-interface eth0`
-`set nat source rule 10 source address 172.16.50.0/29`
-`set nat source rule 10 translation address masquerade`
+* `set nat source rule 10 description "NAT FROM DMZ to WAN"`
+* `set nat source rule 10 outbound-interface eth0`
+* `set nat source rule 10 source address 172.16.50.0/29`
+* `set nat source rule 10 translation address masquerade`
