@@ -3,3 +3,4 @@ For this stage in the lab we were tasked with creating a syslog server and clien
 * `$UDPServerRun 514` 
 * `$ModLoad imtcp` 
 * `$InputTCPServerRun 514`
+If you would like to check to see if rsyslog is listening on those ports as intended, you can run the command `netstat -tupan | grep 514`. Finally we will know hop over to the client machine to finished the configuration. On the client machine create the following file with your preferred text editor, "/etc/rsyslog.d/YOURFILENAME.conf". In this class we used the file name sec350.conf. Inside of this file will just be one line which is `user.notice @SERVERSIPADDRESS`. For example, in this class that line read `user.notice @172.16.50.5`. Once this file is created restart the rsyslog service on the client machine and everything should be set up and working as intended. 
