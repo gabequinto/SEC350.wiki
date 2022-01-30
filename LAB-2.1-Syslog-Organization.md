@@ -1,4 +1,4 @@
-* Note that parts of this lab will be documented in other articles. For changing the default Vyos password documentation click [here](https://github.com/gabequinto/SEC350/wiki/LAB-1.1-VyOS-Article) and for documentation organizing logs for rsyslog click [here](https://github.com/gabequinto/SEC350/wiki/LAB-1.1-SYSLOG-Creation). This article will cover RSA key based authentication over SSH and how to log authpriv messages. 
+* Note that parts of this lab will be documented in other articles. For changing the default Vyos password documentation click [here](https://github.com/gabequinto/SEC350/wiki/LAB-1.1-VyOS-Article) and for documentation on organizing logs for rsyslog click [here](https://github.com/gabequinto/SEC350/wiki/LAB-1.1-SYSLOG-Creation). This article will cover RSA key based authentication over SSH and how to log authpriv messages. 
 
 ### RSA Key Based Authentication
 -----
