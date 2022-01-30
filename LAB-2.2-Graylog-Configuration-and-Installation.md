@@ -1,4 +1,9 @@
-For this lab we were tasked with installing and configuration Graylog. To start, I was installing this on a Centos 7 system. First I had to install java and we used version 11 for this lab. First run the command `sudo yum install java-11-openjdk-headless.x86_64`. Next for a later step it is important to install "pwgen". First run the command `sudo yum install epel-release` and then `sudo yum install pwgen`. Next we need to install MongoDB. To do this create the file `/ect/yum.repos.d/mongodb-org.repo` using your preferred text editor. Once that file is created enter the following inside: 
+For this lab we were tasked with installing and configuration Graylog. To start, I was installing this on a Centos 7 system. First I had to install java and we used version 11 for this lab. First run the command `sudo yum install java-11-openjdk-headless.x86_64`. Next for a later step it is important to install "pwgen". First run the command `sudo yum install epel-release` and then `sudo yum install pwgen`. 
+
+### MongoDB
+------
+
+Next we need to install MongoDB. To do this create the file `/ect/yum.repos.d/mongodb-org.repo` using your preferred text editor. Once that file is created enter the following inside: 
 `[mongodb-org-4.2]`      
 `name=MongoDB Repository`    
 `baseurl=https://repo.mongodb.org/yum/redhat/$releasever/mongodb-org/4.2/x86_64/` 
@@ -14,6 +19,9 @@ Once that is complete run the following command `sudo yum install mongodb-org`. 
 
 To check if the service is running, run the command: `sudo systemctl --type=service --state=active | grep mongod`  
 
+
+### ElasticSearch
+------
 Next we will install ElasticSearch. First run the command `rpm --import https://artifacts.elastic.co/GPG-KEY-elasticsearch` to install the GPG key. Next, like we did with MongoDB, we will have to add a repository file. To do this create the file `/etc/yum.repos.d/elasticsearch.repo` with your preferred text editor. Next add the following to that file: 
 
 `[elasticsearch-7.x]`  
@@ -40,6 +48,8 @@ We are now ready to start the ElasticSearch service. To do this run the followin
 
 Once finished, you can check if the service is running by running the command `sudo systemctl --type=service --state=active | grep elasticsearch`. 
 
+### GrayLog
+------
 Following this we are now ready to install graylog. First we need to install the Graylog repository configuration along with Graylog. To do this run the commands `sudo rpm -Uvh https://packages.graylog2.org/repo/packages/graylog-4.2-repository_latest.rpm` and `sudo yum install graylog-server graylog-enterprise-plugins graylog-integrations-plugins graylog-enterprise-integrations-plugins`. Note that if you don't want to install the added plugins you can run the command `sudo yum install graylog-server` instead. Next we need to configure the file `/etc/graylog/server/server.conf`. First we need to add a password to the fields `password_secret` and `root_password_sha2`. These fields are both required for Graylog to run. To add a password to the `password_secret` field run the commands:
 
 `SECRET=$(pwgen -s 96 1)`  
@@ -72,15 +82,17 @@ Following those adjustments you must restart the syslog service by running the c
 
 It is finally time to connect to the Graylog application. To connect to the Graylog server navigate to the same address you used for the http_bind_address. For example I went to `http://172.16.50.5:9000`. From there navigate to System>Input. On this screen there will be a drop down menu asking to select input. Choose the last option "Syslog UDP". From there select "Launch new Input" and configure the same settings as the following:
 
-`allow_override_date: true`  
-`bind_address: 0.0.0.0`
-`expand_structured_data: false`
-`force_rdns: false`
-`number_worker_threads: 2`  
-`override_source: N/A`  
-`port: 1514`
-`recv_buffer_size: 262144`  
-`store_full_message: true`  
+`allow_override_date: true`    
+`bind_address: 0.0.0.0`  
+`expand_structured_data: false`  
+`force_rdns: false`  
+`number_worker_threads: 2`    
+`override_source: N/A`     
+`port: 1514`    
+`recv_buffer_size: 262144`    
+`store_full_message: true`   
+
+Now you should be all set and ready to log.  
 
 
 
