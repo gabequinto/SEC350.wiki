@@ -1,0 +1,9 @@
+* Note that parts of this lab will be documented in other articles. For Vyos documentation click [here](https://github.com/gabequinto/SEC350/wiki/LAB-1.1-VyOS-Article) and for rsyslog documentation click [here](https://github.com/gabequinto/SEC350/wiki/LAB-1.1-SYSLOG-Creation). This article will cover RSA key based authentication over SSH and how to log authpriv messages. 
+
+### RSA Key Based Authentication
+-----
+Starting with RSA key based authentication over SSH, you first want to run `ssh-keygen`. This will generate the key that will be used. After running this command you will get a prompt asking where to save that key. Personally, I used the default location but you can change this. Just take a note of that file location as you will need it soon. You will then be asked to enter a passphrase. I chose to not enter one but again you can, just take a note of that password. Now the key is created you have to send it to the target machine. To do this run the command `ssh-copy-id -i ~/.ssh/id rsa.pub "user@targetmachine"`. Once this is complete you should be able to ssh into the target machine without having to enter the password. 
+
+### Log Authpriv Messages
+------
+For this lab we were logging these messages on our Vyos machine. To do this first enter configuration mode with the command `config` . After this enter the command `set system syslog host 172.16.50.5 facility authpriv level info`. Once that is complete run the commands `commit` than `save`. You should now be producing authpriv log messages. To test this you can log out of your system and then try to log back in. Be sure to enter an incorrect password  at least once so you can see the error message. 
