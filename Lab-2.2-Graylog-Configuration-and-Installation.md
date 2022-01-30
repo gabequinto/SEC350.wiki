@@ -7,7 +7,7 @@ For this lab we were tasked with installing and configuration Graylog. To start,
 `gpgkey=https://www.mongodb.org/static/pgp/server-4.2.asc`    
   
 Once that is complete run the following command `sudo yum install mongodb-org`. Next you are able to start this service with the following commands. 
-`sudo systemctl daemon-reload`
-`sudo systemctl enable mongod.service`
-`sudo systemctl start mongod.service`
-`sudo systemctl --type=service --state=active | grep mongod`
+`sudo systemctl daemon-reload`  
+`sudo systemctl enable mongod.service`  
+`sudo systemctl start mongod.service`  
+`sudo systemctl --type=service --state=active | grep mongod`  
