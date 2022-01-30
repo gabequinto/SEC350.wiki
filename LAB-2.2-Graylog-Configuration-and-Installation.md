@@ -70,8 +70,18 @@ With all of the installation set up it is now time to make some configurations t
 
 Following those adjustments you must restart the syslog service by running the command `systemctl restart rsyslog`. 
 
-It is finally time to connect to the Graylog application. To connect to the Graylog server navigate to the same address you used for the http_bind_address. For example I went to `http://172.16.50.5:9000`. From there navigate to System>Input. On this screen there will be a drop down menu asking to select input. Choose the last option "Syslog UDP". From there select "Launch new Input" and configure the same settings as the following screenshot: 
+It is finally time to connect to the Graylog application. To connect to the Graylog server navigate to the same address you used for the http_bind_address. For example I went to `http://172.16.50.5:9000`. From there navigate to System>Input. On this screen there will be a drop down menu asking to select input. Choose the last option "Syslog UDP". From there select "Launch new Input" and configure the same settings as the following:
+
+`allow_override_date: true`  
+`bind_address: 0.0.0.0`
+`expand_structured_data: false`
+`force_rdns: false`
+`number_worker_threads: 2`  
+`override_source: N/A`  
+`port: 1514`
+`recv_buffer_size: 262144`  
+`store_full_message: true`  
 
 
-![config](file:///C:/sec350/lab%202.2/tech%20journal.PNG)
+
 
