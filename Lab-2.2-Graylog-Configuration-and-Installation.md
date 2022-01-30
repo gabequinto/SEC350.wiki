@@ -1,5 +1,5 @@
 For this lab we were tasked with installing and configuration Graylog. To start, I was installing this on a Centos 7 system. First I had to install java and we used version 11 for this lab. First run the command `sudo yum install java-11-openjdk-headless.x86_64`. Next for a later step it is important to install "pwgen". First run the command `sudo yum install epel-release` and then `sudo yum install pwgen`. Next we need to install MongoDB. To do this create the file `/ect/yum.repos.d/mongodb-org.repo` using your preferred text editor. Once that file is created enter the following inside 
-`[mongodb-org-4.2] <br />
+`[mongodb-org-4.2]<br />
 name=MongoDB Repository
 baseurl=https://repo.mongodb.org/yum/redhat/$releasever/mongodb-org/4.2/x86_64/
 gpgcheck=1
