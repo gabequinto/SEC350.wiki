@@ -75,8 +75,8 @@ To check if the service is running run the command `sudo systemctl --type=servic
 
 With all of the installation set up it is now time to make some configurations to the machines. First, on log01 which is the machine Graylog is installed on, we need to allow port 9000/tcp through the firewall. To do this run the command `sudo firewall-cmd --permanent --add-port=9000/tcp`. We also have to allow port 1514/udp so run the same command again, this time replacing `9000/tcp` with `1514/udp`. Than reload the firewall using the command `sudo firewall-cmd --reload`. Next on web01 which is the client machine we have to change some of the configurations made previously. To do this open `/etc/rsyslog.d/sec350.conf` and add port 1514 as seen in the example below. 
 
-`user.notice @`172.16.50.5:1514`  
-`authpriv.* @172.16.50.5:1514`  
+`user.notice @172.16.50.5:1514`    
+`authpriv.* @172.16.50.5:1514`    
 
 Following those adjustments you must restart the syslog service by running the command `systemctl restart rsyslog`. 
 
