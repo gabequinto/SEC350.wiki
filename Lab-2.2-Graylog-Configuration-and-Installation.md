@@ -11,4 +11,5 @@ Once that is complete run the following command `sudo yum install mongodb-org`. 
 `sudo systemctl daemon-reload`  
 `sudo systemctl enable mongod.service`  
 `sudo systemctl start mongod.service`  
-`sudo systemctl --type=service --state=active | grep mongod`  
+
+To check if the service is running, run the command: `sudo systemctl --type=service --state=active | grep mongod`  
