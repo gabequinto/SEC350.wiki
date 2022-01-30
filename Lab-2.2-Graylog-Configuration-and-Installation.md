@@ -1,1 +1,2 @@
-For this lab we were tasked with installing and configuration Graylog. To start, I was installing this on a Centos 7 system. First I had to install java and we used version 11 for this lab. First run the command `sudo yum install java-11-openjdk-headless.x86_64`.
+For this lab we were tasked with installing and configuration Graylog. To start, I was installing this on a Centos 7 system. First I had to install java and we used version 11 for this lab. First run the command 
+`sudo yum install java-11-openjdk-headless.x86_64`.
