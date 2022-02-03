@@ -6,9 +6,9 @@ For this lab we were tasked with installing and configuration Graylog. To start,
 Next we need to install MongoDB. To do this create the file `/ect/yum.repos.d/mongodb-org.repo` using your preferred text editor. Once that file is created enter the following inside:   
 `[mongodb-org-4.2]`      
 `name=MongoDB Repository`    
-`baseurl=https://repo.mongodb.org/yum/redhat/$releasever/mongodb-org/4.2/x86_64/` 
-`gpgcheck=1`     
-`enabled=1`     
+`baseurl=https://repo.mongodb.org/yum/redhat/$releasever/mongodb-org/4.2/x86_64/`   
+`gpgcheck=1`       
+`enabled=1`       
 `gpgkey=https://www.mongodb.org/static/pgp/server-4.2.asc`    
   
 Once that is complete run the following command `sudo yum install mongodb-org`. Next you are able to start this service with the following commands:  
