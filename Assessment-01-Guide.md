@@ -10,6 +10,8 @@
 `sudo ufw status`  
 `systemctl status nginx`    
 
+#If dns error see https://askubuntu.com/questions/91543/apt-get-update-fails-to-fetch-files-temporary-failure-resolving-error
+
 #### NGINX Custom Webpage
 `sudo cp /etc/nginx/sites-available/default /etc/nginx/sites-available/gabe`  
 
