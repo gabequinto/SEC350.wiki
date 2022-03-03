@@ -10,7 +10,45 @@
 `sudo ufw status`  
 `systemctl status nginx`    
 
+#### NGINX Custom Webpage
+`sudo cp /etc/nginx/sites-available/default /etc/nginx/sites-available/gabe`  
+
+`sudo vi /etc/nginx/sites-available/gabe`  
+
+
+         server {    
+  
+                 listen 80 ;  
+
+                 listen [::] :80 ;    
+
+                 root /var/www/html;   
+
+                 index index.html index.html index.nginx-debian.html;
+
+                 server_name gabe.local www.gabe.local
+
+                 location / {
+                         try_files $uri $uri/ =404;
+                 }
+         } 
+
+#create a symbolic link  
+`sudo ln -s /etc/nginx/sites-available/gabe /etc/nginx/sites-enabled/`  
+
+`cd /var/www/html` 
+ 
+`sudo vi index.html`  
+           
+           <h1>Gabes Site</h1>
+
+           <p> Welcome to Gabes SEC350 webpage</p>
+
+`sudo systemctl restart nginx`  
+
+
 ### Windows to Powershell Passwordless login  
+
 Windows Machine:    
 `ssh-keygen.exe`  
 `type.\id_rsa.pub | ssh user@targetmachine "cat >> ~/.ssh/authorized_keys"`  
