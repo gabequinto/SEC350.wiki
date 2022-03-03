@@ -1,6 +1,6 @@
 ### FW01-config
 ------
-(FW01)[https://github.com/gabequinto/SEC350/wiki/FW01-config]
+[FW01](https://github.com/gabequinto/SEC350/wiki/FW01-config)
 
 ### NGINX Ubuntu Install
 `sudo apt udpate`  
