@@ -3,6 +3,7 @@
 [FW01](https://github.com/gabequinto/SEC350/wiki/FW01-config)
 
 ### NGINX Ubuntu Install
+------
 `sudo apt udpate`  
 `sudo apt install nginx`  
 `sudo ufw app list`  
@@ -13,6 +14,7 @@
 #If dns error see https://askubuntu.com/questions/91543/apt-get-update-fails-to-fetch-files-temporary-failure-resolving-error
 
 #### NGINX Custom Webpage
+------
 `sudo cp /etc/nginx/sites-available/default /etc/nginx/sites-available/gabe`  
 
 `sudo vi /etc/nginx/sites-available/gabe`  
@@ -50,7 +52,7 @@
 
 
 ### Windows to Powershell Passwordless login  
-
+------
 Windows Machine:    
 `ssh-keygen.exe`  
 `type.\id_rsa.pub | ssh user@targetmachine "cat >> ~/.ssh/authorized_keys"`  
@@ -59,3 +61,10 @@ Windows Machine:
 Linux Machine:  
 If no '.ssh' directory:  
 `mkdir .ssh`   
+
+### Ubuntu DHCP Server
+------
+resource here: https://ubuntu.com/server/docs/network-dhcp
+`sudo apt install isc-dhcp-server`  
+
+`sudo vi /etc/dhcp/dhcp.conf`
