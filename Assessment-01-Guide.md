@@ -68,3 +68,31 @@ resource here: https://ubuntu.com/server/docs/network-dhcp
 `sudo apt install isc-dhcp-server`    
 
 `sudo vi /etc/dhcp/dhcp.conf`
+
+#### Log DHCP Events
+-------
+Edit '/etc/rsyslog.conf'    
+
+Under 'RULES' section  
+
+          if $programname == 'dhcpd' then {   
+             action(type="omfile" file="/var/log/dhcpd.log")  
+          # if $syslogseverity >=4 then stop #warning  
+          # if $syslogseverity >=5 then stop #notice  
+            if $syslogseverity >=6 then stop #info  
+            if $msg contains 'incoming update is less critical than outgoing update' then  
+           stop      
+           }   
+
+In '/etc/dhcp/dhcpd.conf'  
+
+Uncomment line:  
+
+`#log-facility local7;`  
+
+In '/etc/rsyslog.d/sec350.conf'
+
+add `local7,auth,authpriv.* @172.165.200.10:1514;RSYSLOG_SyslogProtocl23Format`  
+
+`sudo systemctl restart rsyslog`  
+
