@@ -64,7 +64,7 @@ If no '.ssh' directory:
 
 ### Ubuntu DHCP Server
 ------
-resource here: https://ubuntu.com/server/docs/network-dhcp
-`sudo apt install isc-dhcp-server`  
+resource here: https://ubuntu.com/server/docs/network-dhcp  
+`sudo apt install isc-dhcp-server`    
 
 `sudo vi /etc/dhcp/dhcp.conf`
