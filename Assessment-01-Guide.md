@@ -67,8 +67,24 @@ If no '.ssh' directory:
 resource here: https://ubuntu.com/server/docs/network-dhcp  
 `sudo apt install isc-dhcp-server`    
 
-`sudo vi /etc/dhcp/dhcp.conf`
+`sudo vi /etc/default/isc-dhcp-server`
 
+add ens160 to interface  
+
+`sudo vi /etc/dhcp/dhcpd.conf`
+
+#In dhcpd.conf uncomment authoritative;
+
+         subnet 172.16.150.0 255.255.255.0 {
+            range 172.16.150.50 172.16.150.0
+            option domain-name-servers 172.16.150.2;
+            option domain-name "gabe.local";
+            option subnet-mask 255.255.255.0;
+            option routers 172.16.150.2;
+            option broadcast-address 172.16.150.255;
+            default-lease-time 600;
+            max-lease-time 7200;
+         }
 #### Log DHCP Events
 -------
 Edit '/etc/rsyslog.conf'    
