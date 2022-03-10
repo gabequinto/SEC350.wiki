@@ -118,7 +118,7 @@ add `local7,auth,authpriv.* @172.165.200.10:1514;RSYSLOG_SyslogProtocl23Format`
 
 ### Adding a sudo user on Ubuntu
 --------
-`adduser gabe`
-#In /etc/sudoers.tmp after `root ALL=(ALL:ALL) ALL`
-#add line 
-`gabe ALL=(ALL:ALL)ALL`
+`adduser gabe`  
+#In /etc/sudoers.tmp after `root ALL=(ALL:ALL) ALL`  
+#add line   
+`gabe ALL=(ALL:ALL)ALL`  
