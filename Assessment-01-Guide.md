@@ -115,3 +115,10 @@ add `local7,auth,authpriv.* @172.165.200.10:1514;RSYSLOG_SyslogProtocl23Format`
 ### Netplan Config
 -------
 [here](https://github.com/gabequinto/SEC350/blob/main/00-installer-config.yaml)
+
+### Adding a sudo user on Ubuntu
+--------
+`adduser gabe`
+#In /etc/sudoers.tmp after `root ALL=(ALL:ALL) ALL`
+# add line 
+`gabe ALL=(ALL:ALL)ALL`
