@@ -15,3 +15,4 @@ This jump box was an Ubuntu system meaning we had to configure the network infor
 Like I mentioned in the overview for this lab we were tasked with logging auth and authpriv events and sending those to Graylog. To do this is fairly simply. First create a file in the /etc/rsyslog.d directory, for this lab it was named 'sec350.conf'. Following this open it and enter the following `auth,authpriv.* @172.16.200.10:1514;RSYSLOG_SyslogProtocol23Format`. 
 ### Password-less login
 ------
+To enable password-less login first you have to create a key pair. On the jump system I ran the command `ssh-keygen`. After this I ran the command `ssh-copy-id -i /etc/champuser/.ssh/id_rsa.pub champuser@10.0.17.40` which copies the public key of the jump machine to the target machine. This will allow password-less login from the target machine to the jump machine. 
