@@ -54,11 +54,11 @@ set nat destination rule 10 protocol 'tcp'
 set nat destination rule 10 translation address '172.16.50.3'  
 set nat destination rule 10 translation port '80'  
 
-set mat destination rule 20 description 'SSH to JUMP'
-set nat destination rule 20 destination port 22
-set nat destination rule 20 inbound-interface 'eth0'
-set nat destination rule 20 protocol 'tcp'
-set nat destination rule 20 translation address '172.16.50.4'
+set mat destination rule 20 description 'SSH to JUMP'  
+set nat destination rule 20 destination port 22  
+set nat destination rule 20 inbound-interface 'eth0'  
+set nat destination rule 20 protocol 'tcp'  
+set nat destination rule 20 translation address '172.16.50.4'  
 ### Zone Policy 1
 ------
 set zone-policy zone WAN interface 'eth0'  
