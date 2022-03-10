@@ -8,7 +8,7 @@ The only real problem that I had with the lab is getting the password-less login
 
 ### Netplan Configuration
 ------
-This jump box was an Ubuntu system meaning we had to configure the network information using Netplan. I will have a link to that here
+This jump box was an Ubuntu system meaning we had to configure the network information using Netplan. I will have a link to that [here](https://github.com/gabequinto/SEC350/blob/main/00-installer-config.yaml)
 
 ### Authpriv Logging
 ------
