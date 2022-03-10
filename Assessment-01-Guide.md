@@ -4,7 +4,7 @@
 
 ### Export firewall config
 ------
-show config commands | grep -v "syslog globalb:ntp|login:console:config|hw-id|loopback|conntrack"  
+`show config commands | grep -v "syslog globalb:ntp|login:console:config|hw-id|loopback|conntrack"`  
 
 ### NGINX Ubuntu Install
 ------
