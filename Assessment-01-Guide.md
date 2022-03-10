@@ -120,5 +120,5 @@ add `local7,auth,authpriv.* @172.165.200.10:1514;RSYSLOG_SyslogProtocl23Format`
 --------
 `adduser gabe`
 #In /etc/sudoers.tmp after `root ALL=(ALL:ALL) ALL`
-# add line 
+#add line 
 `gabe ALL=(ALL:ALL)ALL`
