@@ -2,6 +2,10 @@
 ------
 [FW01](https://github.com/gabequinto/SEC350/wiki/FW01-config)
 
+### Export firewall config
+------
+show config commands | grep -v "syslog globalb:ntp|login:console:config|hw-id|loopback|conntrack"  
+
 ### NGINX Ubuntu Install
 ------
 `sudo apt udpate`  
