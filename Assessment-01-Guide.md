@@ -112,3 +112,6 @@ add `local7,auth,authpriv.* @172.165.200.10:1514;RSYSLOG_SyslogProtocl23Format`
 
 `sudo systemctl restart rsyslog`  
 
+### Netplan Config
+-------
+[here](https://github.com/gabequinto/SEC350/blob/main/00-installer-config.yaml)
