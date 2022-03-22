@@ -20,7 +20,13 @@ To configure WireGuard on edge01, I ran the following commands:
 After finishing the WireGuard configuration we needed to allow connection from our WAN to our MGMT system and do this we had to create some new firewall rules. Below I will have all of the commands needed to create the rules and will have an updated edge01 configuration linked below as well. 
 
 ##### VPN-to-LAN
-
+             set firewall name VPN-to-LAN default-action 'drop'
+             set firewall name VPN-to-LAN rule 1 action 'accept'
+             set firewall name VPN-to-LAN rule 10 action 'accept'
+             set firewall name VPN-to-LAN rule 10 destination address '172.16.200.11'
+             set firewall name VPN-to-LAN rule 10 destination port '3389'
+             set firewall name VPN-to-LAN rule 10 protocol 'tcp'
+             set firewall name VPN-to-LAN rule 10 source address '10.0.99.100'
 ##### LAN-to-VPN
 
 ### FW-MGMT Configuration
