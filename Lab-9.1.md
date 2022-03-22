@@ -28,7 +28,9 @@ After finishing the WireGuard configuration we needed to allow connection from o
              set firewall name VPN-to-LAN rule 10 protocol 'tcp'
              set firewall name VPN-to-LAN rule 10 source address '10.0.99.100'
 ##### LAN-to-VPN
-
+             set firewall name LAN-to-VPN default-action 'drop'
+             set firewall name LAN-to-VPN rule 1 action 'accept'
+             set firewall name LAN-to-VPN rule 1 state established 'enable'
 ### FW-MGMT Configuration
 ------
 This section is for the firewall rule we had to create on our FW-MGMT firewall. This is again just to allow connection from our WAN to our MGMT system. It is just one rule added to our LAN-to-MGMT firewall and I will have the commands needed for this below. I will have the configurations for my FW-MGMT firewall linked below. 
