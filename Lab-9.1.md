@@ -36,7 +36,12 @@ After finishing the WireGuard configuration we needed to allow connection from o
 This section is for the firewall rule we had to create on our FW-MGMT firewall. This is again just to allow connection from our WAN to our MGMT system. It is just one rule added to our LAN-to-MGMT firewall and I will have the commands needed for this below. I will have the configurations for my FW-MGMT firewall linked below. 
 
 ##### LAN-to-MGMT
-
+         set firewall name LAN-to-MGMT default-action 'drop'
+         set firewall name LAN-to-MGMT rule 50 action 'accept'
+         set firewall name LAN-to-MGMT rule 50 destination address '172.16.200.11'
+         set firewall name LAN-to-MGMT rule 50 destination port '3389'
+         set firewall name LAN-to-MGMT rule 50 protocol 'tcp'
+         set firewall name LAN-to-MGMT rule 50 source address '10.0.99.100'
 
 ### MGMT01 Configuration
 ------
