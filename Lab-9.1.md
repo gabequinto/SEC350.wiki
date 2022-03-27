@@ -43,7 +43,7 @@ This section is for the firewall rule we had to create on our FW-MGMT firewall. 
          set firewall name LAN-to-MGMT rule 50 protocol 'tcp'
          set firewall name LAN-to-MGMT rule 50 source address '10.0.99.100'
 
-(FW-MGMT Config)[https://github.com/gabequinto/SEC350/blob/main/fw-mgmt.md]  
+[FW-MGMT Config](https://github.com/gabequinto/SEC350/blob/main/fw-mgmt.md)
 ### MGMT01 Configuration
 ------
 To allow RDP from our WAN machine to our MGMT machine we just needed to do one small configuration on our MGMT machine and this is allowing RDP to the computer. To do this, I navigated to the Server Manager and click on the 'Remote Desktop' option. Be default it is disabled, however when you click on it there will be a prompt to enable it and when you select that option it is now enabled. 
