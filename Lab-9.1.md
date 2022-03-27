@@ -4,7 +4,7 @@ For this lab we were tasked with configuring a WireGuard VPN on our Traveler sys
 
 ### Traveler Configuration
 ------
-We were given this link (https://www.wireguard.com/install/) to download WireGuard on our windows system. Following this we were tasked with creating a tunnel named 'mgmt-vpn'. Following this we had to configure it with the following configuration. 
+We were given this link (https://www.wireguard.com/install/) to download WireGuard on our windows system. Following this we were tasked with creating a tunnel named 'mgmt-vpn' and configuring it as follows:
 
 ### Edge01 Configuration
 ------
@@ -43,6 +43,7 @@ This section is for the firewall rule we had to create on our FW-MGMT firewall. 
          set firewall name LAN-to-MGMT rule 50 protocol 'tcp'
          set firewall name LAN-to-MGMT rule 50 source address '10.0.99.100'
 
+(FW-MGMT Config)[https://github.com/gabequinto/SEC350/blob/main/fw-mgmt.md]  
 ### MGMT01 Configuration
 ------
 To allow RDP from our WAN machine to our MGMT machine we just needed to do one small configuration on our MGMT machine and this is allowing RDP to the computer. To do this, I navigated to the Server Manager and click on the 'Remote Desktop' option. Be default it is disabled, however when you click on it there will be a prompt to enable it and when you select that option it is now enabled. 
