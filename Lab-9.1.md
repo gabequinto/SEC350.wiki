@@ -31,6 +31,8 @@ After finishing the WireGuard configuration we needed to allow connection from o
              set firewall name LAN-to-VPN default-action 'drop'
              set firewall name LAN-to-VPN rule 1 action 'accept'
              set firewall name LAN-to-VPN rule 1 state established 'enable'
+
+[EDGE-01 CONFIG](https://github.com/gabequinto/SEC350/blob/main/edge01config.md)
 ### FW-MGMT Configuration
 ------
 This section is for the firewall rule we had to create on our FW-MGMT firewall. This is again just to allow connection from our WAN to our MGMT system. It is just one rule added to our LAN-to-MGMT firewall and I will have the commands needed for this below. I will have the configurations for my FW-MGMT firewall linked below. 
