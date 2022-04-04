@@ -28,3 +28,37 @@ After running this command you will be asked to fill out several different field
 
 ###### Signing Key  
 `openssl x509 -req -in myhostname.csr -signkey myhostname.key -out myhostname.crt`    
+
+###### Creating a directory to store the keys
+`sudo mkdir /etc/nginx/ssl`
+
+#moving keys to the directory
+
+`sudo cp myhostname.crt /etc/nginx/ssl`
+`sudo cp myhostname.key /etc/nginx/ssl`
+
+###### Configuring Nginx for SSL
+`sudo vim /etc/nginx/sites-available/default`
+           
+        server {
+                listen 443;
+                server_name nginx01-gabe;
+ 
+                root /var/www/default;
+                index index.html index.htm;
+
+                ssl on;
+                ssl_certificate /etc/nginx/ssl/myhostname.crt;
+                ssl_certificate_key /etc/nginx/ssl/myhostname.key;
+
+                ssl_session_timeout 5m;
+
+                ssl_protocols TLSv1 TLSv1.1 TLSv1.2;
+                ssl_ciphers "HIGH:!aNULL:!MD5 or HIGH:!aNULL:!MD5:!3DES";
+                ssl_prefer_server_ciphers on;
+
+                location / {
+                        try_files $uri $uri/ =404;
+                }
+        }
+            
