@@ -2,6 +2,10 @@
 -------
 This lab was a fairly straightforward lab in which we were tasked with setting up SSL for our Nginx webpage. We weren't given a blueprint for this lab and could use any method we want to complete it. I chose to use openSSL on my Nginx box to do this and will have every step that I took below in hopes that it will be easy to recreate this lab. The steps in this article are starting with the assumption that there is already an Nginx server running. 
 
+### Rich Firewall Rule
+Please note that we were tasked with creating a rich firewall rule on the CA box that allowed for our MGMT box to SSH into our CA box. I didn't use the CA box when completing this lab, however I still wanted to have this in the tech journal as it is a very useful skill to have. To add the rich rule use the command `sudo firewall-cmd --permanent --add-rich-rule='rule family=ipv4 source address=172.16.200.11/28 source-port port =22 protocol=tcp accept'`. Next run the command `sudo firewall-cmd --reload` to reload the firewall. You can verify that it was added with the command `sudo firewall-cmd --list-rich-rules`. 
+
+
 ### Key Creation
 ------
 ###### Create RSA Certificate    
@@ -30,10 +34,10 @@ After running this command you will be asked to fill out several different field
 ###### Creating a directory to store the keys
 `sudo mkdir /etc/nginx/ssl`
 
-#moving keys to the directory
+###### moving keys to the directory
 
-`sudo cp myhostname.crt /etc/nginx/ssl`
-`sudo cp myhostname.key /etc/nginx/ssl`
+`sudo cp myhostname.crt /etc/nginx/ssl`  
+`sudo cp myhostname.key /etc/nginx/ssl`  
 
 ###### Configuring Nginx for TLS
 `sudo vim /etc/nginx/sites-available/default`
