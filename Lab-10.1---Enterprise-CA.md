@@ -2,14 +2,12 @@
 -------
 This lab was a fairly straightforward lab in which we were tasked with setting up SSL for our Nginx webpage. We weren't given a blueprint for this lab and could use any method we want to complete it. I chose to use openSSL on my Nginx box to do this and will have every step that I took below in hopes that it will be easy to recreate this lab. The steps in this article are starting with the assumption that there is already an Nginx server running. 
 
-### Reflection
---------
-
 ### Key Creation
 ------
-create key    
+###### Create RSA Certificate    
 `openssl genrsa -des3 -out myhostname.key 4096`  
 
+###### Create Certificate Signing Request
 `openssl req -new -key myhostname.key -out myhostname.csr`
 
 After running this command you will be asked to fill out several different fields, the values below are what was required in the lab, however you can use whatever you need to. 
@@ -37,7 +35,7 @@ After running this command you will be asked to fill out several different field
 `sudo cp myhostname.crt /etc/nginx/ssl`
 `sudo cp myhostname.key /etc/nginx/ssl`
 
-###### Configuring Nginx for SSL
+###### Configuring Nginx for TLS
 `sudo vim /etc/nginx/sites-available/default`
            
         server {
@@ -61,4 +59,10 @@ After running this command you will be asked to fill out several different field
                         try_files $uri $uri/ =404;
                 }
         }
+
+###### Restarting Nginx
+`sudo service nginx restart`
+
+### Trusting Certificate on Windows
+This section will be explain the method I took to transfer my certificate to my MGMT box and then on the MGMT box trusted it. This was a relatively simple and short process. First, to transfer the certificate I created a python3 server using the command `pyton3 -m 172.16.50.5 8080`. From there I switched to the MGMT machine and downloaded the certificate from the server. Following this, using an administrator powershell session I ran the command `certutil -addstore -f "ROOT" /path/to/selfsigned.crt` and after running this command you should be all set. 
             
