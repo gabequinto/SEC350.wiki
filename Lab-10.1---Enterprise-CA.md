@@ -68,5 +68,5 @@ After running this command you will be asked to fill out several different field
 `sudo service nginx restart`
 
 ### Trusting Certificate on Windows
-This section will be explain the method I took to transfer my certificate to my MGMT box and then on the MGMT box trusted it. This was a relatively simple and short process. First, to transfer the certificate I created a python3 server using the command `pyton3 -m 172.16.50.5 8080`. From there I switched to the MGMT machine and downloaded the certificate from the server. Following this, using an administrator powershell session I ran the command `certutil -addstore -f "ROOT" /path/to/selfsigned.crt` and after running this command you should be all set. 
+This section will be explain the method I took to transfer my certificate to my MGMT box and then on the MGMT box trusted it. This was a relatively simple and short process. First, to transfer the certificate I created a python3 server using the command `python3 -m 172.16.50.5 8080`. From there I switched to the MGMT machine and downloaded the certificate from the server. Following this, using an administrator powershell session I ran the command `certutil -addstore -f "ROOT" /path/to/selfsigned.crt` and after running this command you should be all set. 
             
