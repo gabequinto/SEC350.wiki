@@ -34,7 +34,17 @@ Next, at the bottom of the 'nxlog.conf' file, you will notice there is a route d
       Path MY_INPUT_NAME, internal, eventlog => buffer => out
     </Route>
 
+### Linux Authentication Logs
+-------
+Like the apache server, Loggly offers a script to automatically configure Rsyslog to send messages to Loggly. First, download and run the script with the following commands:
 
+    curl -O https://www.loggly.com/install/configure-linux.sh
+    sudo bash configure-linux.sh -a SUBDOMAIN -t CUSTOMER TOKEN -u USERNAME
 
+If there is an error involving the permissions on `/var/spool/rsyslog` not being correct run the following commands:
 
+    sudo chown -R syslog:adm /var/spool/rsyslog
+    sudo chmod -R 644 /var/spool/rsyslog
+
+If there is an error stating that selinux is 'enforcing', use the command `setenforce 0` and then rerun the script. 
 
