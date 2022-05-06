@@ -1,0 +1,38 @@
+### HTTP Access Logs to Loggly
+-------
+This section is assuming that there is an apache2 server already up and running. First download the script that loggly offers:
+
+`curl -O https://www.loggly.com/install/configure-apache.sh`
+
+Then run the script, make sure to define the subdomain, the customer token, and the username:
+
+`sudo bash configure-apache.sh -a SUBDOMAIN -t TOKEN -u USERNAME` 
+
+Just a note, you may have to enter the root password for the system so make sure you have root privileges when running the script. To view the logs, enter 'tag:apache' into the loggly log search. 
+
+### Windows Logs to Loggly
+-------
+The first step is to install Nxlog. If you have it installed skip this step, if not, use the link [here](https://nxlog.co/products/nxlog-community-edition/download) and choose the latest windows package. Next navigate to the nxlog.conf file located at `C:Program Files\nxlog\conf\nxlog.conf` and replace the contents of that file with the content found [here](https://github.com/gabequinto/SEC350/blob/main/nxlog.conf). Next, restart Nxlog using the services tool. To view the logs, enter 'tag:windows' into the loggly log search. 
+
+
+### Windows File Monitoring to Loggly
+---------
+To set up Windows File Monitoring on a log file first install and configure Nxlog if not done so already. Next, open 'nxlog.conf' and paste the following content right above the output modules. When entering the file path that you would like to monitor, make sure to do so with escaped backslashes and surrounding it with double quotes. Also one thing to note is that if you want to monitor multiple log files, you will need to create a new input for each file. 
+
+      # Watch your own files.
+       <Input MY_INPUT_NAME>
+         Module im_file
+         File "MY_FILE_PATH"
+         SavePos TRUE
+         Exec $event = $raw_event;
+         Exec to_json();
+       </Input>
+
+Next, at the bottom of the 'nxlog.conf' file, you will notice there is a route directive. Add the input name to that like so:
+
+    <Route 1>
+      Path MY_INPUT_NAME, internal, eventlog => buffer => out
+    </Route>
+
+
+
