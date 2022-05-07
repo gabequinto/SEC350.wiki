@@ -62,7 +62,7 @@ For our firewall we chose to use Vyos. Please see here for the configuration and
      run generate pki wireguard key-pair install interface wg0 
 
 #### Traveler-tg Config
-
+-------
 For a VPN we selected to use Wireguard on our traveler-tg system which is running Ubuntu. To install Wireguard use the command `sudo apt install wireguard`. 
 
 Use the command `wg genkey | sudo tee /etc/wireguard/private.key` to generate a private key for Wireguard.   
