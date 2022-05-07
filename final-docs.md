@@ -48,3 +48,37 @@ If there is an error involving the permissions on `/var/spool/rsyslog` not being
 
 If there is an error stating that selinux is 'enforcing', use the command `setenforce 0` and then rerun the script. 
 
+### VPN Configuration
+-------
+
+#### Firewall Config
+------
+For our firewall we chose to use Vyos. Please see here for the configuration and rules need to allow the VPN to function. After adding the VPN rules it is time to configure the interface. To do this run the following commands (Note the traveler keys are generated in the Traveler-tg Config section below):
+
+     set interfaces wireguard wg0 address '10.0.99.1/24'
+     set interfaces wireguard wg0 peer traveler-yourname allowed-ips '10.0.99.100/32'
+     set interfaces wireguard wg0 peer traveler-yourname public-key traveler-key-goes-here
+     set interfaces wireguard wg0 port '51820'
+     run generate pki wireguard key-pair install interface wg0 
+
+#### Traveler-tg Config
+
+For a VPN we selected to use Wireguard on our traveler-tg system which is running Ubuntu. To install Wireguard use the command `sudo apt install wireguard`. 
+
+Use the command `wg genkey | sudo tee /etc/wireguard/private.key` to generate a private key for Wireguard.   
+Next use the command `sudo cat /etc/wireguard/private.key | wg pubkey | sudo tee /etc/wireguard/public.key` to generate the corresponding public key. 
+
+
+Following this, create a file named 'wg0.conf' and insert the following content:
+
+      [Interface]
+      PrivateKey = <TRAVELER PRIVATE KEY>
+      Address = 10.0.99.100/32
+      [Peer]
+      PublicKey = <PEER PUBLIC KEY>
+      EndPoint = 10.0.17.113:51820
+      AllowedIPs = 10.0.99.1/32, 172.16.200.0/28
+
+Next run the command `sudo wg-quick up wg0` to bring the interface up. If there is a need to bring the interface down use the command `sudo wg-quick down wg0`. 
+
+
